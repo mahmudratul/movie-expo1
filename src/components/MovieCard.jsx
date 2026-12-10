@@ -1,4 +1,4 @@
-import { Star, Calendar } from "lucide-react";
+import { Star, Calendar, Play } from "lucide-react";
 
 function MovieCard({ movie, onSeeDetails }) {
   const poster = movie.image
@@ -6,39 +6,38 @@ function MovieCard({ movie, onSeeDetails }) {
     : "https://placehold.co/210x295?text=No+Image";
   const rating = movie.rating.average ?? "N/A";
   const year = movie.premiered ? movie.premiered.slice(0, 4) : "Unknown";
+  const genres = movie.genres?.slice(0, 2).join(" • ") || "Drama";
 
   return (
-    <div className="card bg-base-100 shadow-md">
-      <figure>
-        <img
-          src={poster}
-          alt={movie.name}
-          className="w-full h-80 object-cover"
-        />
-      </figure>
+    <article className="movie-card">
+      <div className="movie-card-image-wrap">
+        <img src={poster} alt={movie.name} className="movie-card-image" />
+        <div className="movie-card-overlay">
+          <span className="movie-card-badge">{year}</span>
+        </div>
+      </div>
 
-      <div className="card-body">
-        <h2 className="card-title">{movie.name}</h2>
-
-        <div className="flex items-center gap-4">
-          <span className="flex items-center gap-1">
-            <Star size={16} /> {rating}
+      <div className="movie-card-body">
+        <div className="movie-card-meta">
+          <span className="meta-pill">
+            <Star size={14} /> {rating}
           </span>
-          <span className="flex items-center gap-1">
-            <Calendar size={16} /> {year}
-          </span>
+          <span className="meta-pill muted">{genres}</span>
         </div>
 
-        <div className="card-actions">
-          <button
-            className="btn btn-primary btn-sm"
-            onClick={() => onSeeDetails(movie)}
-          >
-            See Details
+        <h2 className="movie-card-title">{movie.name}</h2>
+
+        <div className="movie-card-footer">
+          <span className="movie-card-year">
+            <Calendar size={14} /> {year}
+          </span>
+          <button className="movie-detail-button" onClick={() => onSeeDetails(movie)}>
+            <Play size={14} />
+            Details
           </button>
         </div>
       </div>
-    </div>
+    </article>
   );
 }
 

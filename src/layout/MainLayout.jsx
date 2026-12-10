@@ -4,9 +4,11 @@ import Footer from "../components/Footer";
 
 function MainLayout() {
   return (
-    <div>
+    <div className="app-shell">
       <Navbar />
-      <Outlet />
+      <main className="page-shell">
+        <Outlet />
+      </main>
       <Footer />
     </div>
   );

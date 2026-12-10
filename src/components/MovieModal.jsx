@@ -1,4 +1,4 @@
-import { X, Star, Calendar } from "lucide-react";
+import { X, Star, Calendar, Languages, Clapperboard } from "lucide-react";
 
 function MovieModal({ movie, onClose }) {
   const image = movie.image
@@ -6,67 +6,66 @@ function MovieModal({ movie, onClose }) {
     : "https://placehold.co/800x450?text=No+Image";
 
   const rating = movie.rating.average ?? "N/A";
-
   const releaseDate = movie.premiered ?? "Unknown";
-
-  const genres =
-    movie.genres.length > 0 ? movie.genres.join(", ") : "Not available";
-
+  const genres = movie.genres?.length ? movie.genres.join(", ") : "Not available";
   const summary = movie.summary
-    ? movie.summary.replace(/<[^>]*>/g, "")
+    ? movie.summary.replace(/<[^>]*>/g, "").trim()
     : "No summary available.";
 
   return (
-    <div
-      className="fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50"
-      onClick={onClose}
-    >
-      <div
-        className="bg-base-100 rounded-lg w-full max-w-2xl max-h-[90vh] overflow-y-auto relative"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <button
-          onClick={onClose}
-          className="btn btn-circle btn-sm absolute top-2 right-2"
-        >
+    <div className="modal-backdrop" onClick={onClose}>
+      <div className="movie-modal" onClick={(e) => e.stopPropagation()}>
+        <button onClick={onClose} className="modal-close-button" aria-label="Close details">
           <X size={18} />
         </button>
 
-        <img
-          src={image}
-          alt={movie.name}
-          className="w-full h-64 object-cover rounded-t-lg"
-        />
+        <img src={image} alt={movie.name} className="modal-image" />
 
-        <div className="p-5">
-          <h2 className="text-3xl font-bold mb-3">{movie.name}</h2>
-
-          <div className="flex flex-wrap items-center gap-4 mb-4">
-            <span className="flex items-center gap-1">
-              <Star size={16} /> Rating: {rating}
-            </span>
-            <span className="flex items-center gap-1">
-              <Calendar size={16} /> Release: {releaseDate}
+        <div className="modal-content">
+          <div className="modal-header-row">
+            <div>
+              <p className="eyebrow">Featured title</p>
+              <h2 className="movie-modal-title">{movie.name}</h2>
+            </div>
+            <span className="modal-rating-pill">
+              <Star size={16} /> {rating}
             </span>
           </div>
 
-          <p className="mb-2">
-            <span className="font-bold">Genres:</span> {genres}
-          </p>
-          <p className="mb-2">
-            <span className="font-bold">Language:</span>{" "}
-            {movie.language ?? "Unknown"}
-          </p>
-          <p className="mb-4">
-            <span className="font-bold">Status:</span>{" "}
-            {movie.status ?? "Unknown"}
-          </p>
+          <div className="meta-grid">
+            <div className="meta-box">
+              <Calendar size={16} />
+              <span>{releaseDate}</span>
+            </div>
+            <div className="meta-box">
+              <Languages size={16} />
+              <span>{movie.language ?? "Unknown"}</span>
+            </div>
+            <div className="meta-box">
+              <Clapperboard size={16} />
+              <span>{movie.status ?? "Unknown"}</span>
+            </div>
+          </div>
 
-          <h3 className="font-bold mb-1">Overview:</h3>
-          <p className="mb-6">{summary}</p>
+          <div className="info-stack">
+            <p>
+              <span className="info-label">Genres:</span> {genres}
+            </p>
+            <p>
+              <span className="info-label">Language:</span> {movie.language ?? "Unknown"}
+            </p>
+            <p>
+              <span className="info-label">Status:</span> {movie.status ?? "Unknown"}
+            </p>
+          </div>
 
-          <div className="text-right">
-            <button onClick={onClose} className="btn btn-error">
+          <div className="overview-block">
+            <h3>Overview</h3>
+            <p>{summary}</p>
+          </div>
+
+          <div className="modal-actions">
+            <button onClick={onClose} className="modal-close-btn">
               Close
             </button>
           </div>
